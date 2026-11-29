@@ -1,0 +1,25 @@
+# Java / Spring Boot
+**/target/
+
+# React / Node
+**/node_modules/
+**/dist/
+
+# Environment files
+.env
+.env.*
+
+# Runtime uploads
+**/uploads/
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+**/.git/
+
+**/.git-backup/
