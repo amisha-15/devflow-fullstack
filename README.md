@@ -1,22 +1,41 @@
 # DevFlow – Full-Stack Project Management System
 
-DevFlow is a full-stack project management application that helps teams organize projects, manage issues, track progress, and collaborate through a centralized platform.
+DevFlow is a full-stack project management application designed to help teams organize projects, manage issues, track progress, and collaborate efficiently through a centralized platform.
 
-## Features
+## 🚀 Features
 
+### Authentication & Security
 - User registration and login
-- JWT authentication and BCrypt password encryption
+- JWT-based authentication
+- Password encryption using BCrypt
 - Role-based access control (Admin, Manager, Developer)
-- Project creation and management
-- Issue creation, assignment, and tracking
-- Issue comments and attachments
-- Project file management
-- Labels and sprint management
-- Kanban board
-- Dashboard with issue statistics
-- Recent activity tracking
 
-## Tech Stack
+### Project Management
+- Create, view, and update projects
+- Manage project members
+- Organize project information
+
+### Issue Management
+- Create, update, assign, and delete issues
+- Track issue status and priority
+- Add comments to issues
+- Upload and manage issue attachments
+- Manage labels and sprints
+
+### Team Collaboration
+- Issue comments
+- Project file management
+- User management
+- Activity tracking
+
+### Dashboard & Tracking
+- Project and issue overview
+- Issue statistics
+- Recent activities
+- Kanban board
+- Sprint tracking
+
+## 🛠️ Tech Stack
 
 | Layer | Technologies |
 |---|---|
@@ -29,35 +48,66 @@ DevFlow is a full-stack project management application that helps teams organize
 | API Testing | Postman |
 | Version Control | Git, GitHub |
 
-## Project Structure
+## 🏗️ System Architecture
+
+```mermaid
+flowchart TB
+    U[User] --> UI[React Frontend]
+    UI -->|REST API Requests| API[Spring Boot Backend]
+    API --> SEC[Spring Security and JWT]
+    SEC --> C[Controller Layer]
+    C --> S[Service Layer]
+    S --> R[Repository Layer]
+    R --> JPA[Spring Data JPA and Hibernate]
+    JPA --> DB[(MySQL Database)]
+    S --> FS[Local File Storage]
+    API --> SW[Swagger API Documentation]
+```
+
+## 📁 Project Structure
 
 ```text
 DevFlow-FullStack/
+│
 ├── DataBase/
 │   └── Devflow-database.sql
+│
 ├── devflow-backend/
 │   └── devflow-backend/
 │       ├── src/
 │       ├── pom.xml
+│       ├── postman/
 │       └── README.md
+│
 ├── devflow-frontend/
 │   └── React/
-│       ├── src/
 │       ├── public/
-│       └── package.json
+│       ├── src/
+│       ├── package.json
+│       └── vite.config.js
+│
+├── screenshots/
+│   ├── Dashboard1.png
+│   ├── Projects.png
+│   ├── Issues.png
+│   ├── KanbanBoard.png
+│   └── Sprint.png
+│
 └── README.md
 ```
 
-## Getting Started
+## ⚙️ Getting Started
 
 ### Prerequisites
+
+Install the following before running the application:
 
 - Java JDK
 - MySQL Server
 - Node.js and npm
 - Git
 
-### 1. Clone Repository
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/amisha-15/devflow-fullstack.git
@@ -66,40 +116,44 @@ cd devflow-fullstack
 
 ### 2. Database Setup
 
-- Start MySQL Server.
-- Create a database named `devflow_db`.
-- Configure database credentials using environment variables.
-- Refer to `DataBase/Devflow-database.sql`.
+1. Start MySQL Server.
+2. Create a database named `devflow_db`.
+3. Configure your database username and password.
+4. Refer to the SQL file in the `DataBase` folder.
 
 ### 3. Backend Setup
 
-Open a terminal in:
+Navigate to the backend project:
 
-```text
-devflow-backend/devflow-backend
+```bash
+cd devflow-backend/devflow-backend
 ```
 
-Configure these environment variables:
+Configure the required environment variables:
 
 - `DB_PASSWORD` – MySQL database password
-- `JWT_SECRET` – JWT signing secret
+- `JWT_SECRET` – Secret key used for JWT authentication
 
-Run the backend on Windows:
+Run the Spring Boot application on Windows:
 
 ```bash
 mvnw.cmd spring-boot:run
 ```
 
-Backend URL: `http://localhost:8080`
+Backend default address:
 
-Swagger UI: `http://localhost:8080/swagger-ui/index.html`
+`http://localhost:8080`
+
+Swagger UI:
+
+`http://localhost:8080/swagger-ui/index.html`
 
 ### 4. Frontend Setup
 
-Open another terminal in:
+Open another terminal and navigate to the React project:
 
-```text
-devflow-frontend/React
+```bash
+cd devflow-frontend/React
 ```
 
 Install dependencies:
@@ -116,22 +170,18 @@ npm run dev
 
 Open the local URL displayed in the terminal.
 
-## API Testing
+## 🔐 Security
 
-Use Postman to test the backend REST APIs.
+- JWT authentication for protected APIs
+- BCrypt password hashing
+- Role-based authorization
+- Environment variables for sensitive configuration
+
+## 🧪 API Testing
+
+Backend APIs can be tested using Postman.
 
 The Postman collection is available in the backend project's `postman` folder.
-
-## Author
-
-**Amisha Pawar**
-
-GitHub: https://github.com/amisha-15
-
----
-
-If you find this project interesting, feel free to explore the repository!
-
 
 ## 📸 Application Screenshots
 
@@ -149,3 +199,14 @@ If you find this project interesting, feel free to explore the repository!
 
 ### Sprints
 ![Sprints](screenshots/Sprint.png)
+## 👩‍💻 Author
+
+**Amisha Pawar**
+
+GitHub: [amisha-15](https://github.com/amisha-15)
+
+---
+
+⭐ If you find this project interesting, feel free to explore the repository!
+
+
