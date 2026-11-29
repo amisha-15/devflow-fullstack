@@ -131,3 +131,20 @@ GitHub: https://github.com/amisha-15
 ---
 
 If you find this project interesting, feel free to explore the repository!
+
+## 📸 Application Screenshots
+
+### Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+### Projects
+![Projects](screenshots/projects.png)
+
+### Issues
+![Issues](screenshots/issues.png)
+
+### Kanban Board
+![Kanban Board](screenshots/kanban.png)
+
+### Sprints
+![Sprints](screenshots/sprints.png)
